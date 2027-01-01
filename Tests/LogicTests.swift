@@ -1,0 +1,66 @@
+import Foundation
+
+@main enum LogicTests {
+    static func main() {
+        var tests = 0
+        func check(_ condition: Bool, line: UInt = #line) {
+            precondition(condition, "Failed at line \(line)")
+            tests += 1
+        }
+        var clock = CleaningClock(now: 5, duration: 120)
+        check(clock.remaining(5) == 120)
+        clock.flags(code: 55, hasCommand: true, deviceFlags: 8, now: 7)
+        check(clock.left && !clock.right && !clock.expired(11))
+        clock.flags(code: 54, hasCommand: true, deviceFlags: 24, now: 12)
+        check(clock.progress(13.5) == 0.5)
+        check(!clock.expired(14.999))
+        clock.flags(code: 55, hasCommand: true, deviceFlags: 16, now: 14.999)
+        check(!clock.left && clock.right && clock.progress(16) == 0)
+        clock.flags(code: 55, hasCommand: true, deviceFlags: 24, now: 17)
+        clock.flags(code: 56, hasCommand: true, deviceFlags: 24, now: 18)
+        check(!clock.expired(19.99) && clock.expired(20))
+        clock.flags(code: 54, hasCommand: false, deviceFlags: 0, now: 21)
+        check(!clock.left && !clock.right)
+        check(clock.remaining(124.1) == 1 && !clock.expired(124.999))
+        check(clock.remaining(125) == 0 && clock.expired(125))
+        var external = CleaningClock(now: 0, duration: 600)
+        check(external.expired(300))
+        external.flags(code: 54, hasCommand: true, deviceFlags: 0, now: 0)
+        external.flags(code: 55, hasCommand: true, deviceFlags: 0, now: 1)
+        check(external.expired(4))
+        external.flags(code: 54, hasCommand: true, deviceFlags: 0, now: 5)
+        check(!external.expired(5))
+        var shortcut = CommandHold()
+        check(shortcut.change(command: true, other: false))
+        check(!shortcut.change(command: true, other: true))
+        check(!shortcut.change(command: true, other: false))
+        check(!shortcut.change(command: false, other: false))
+        check(!shortcut.change(command: true, other: true))
+        check(!shortcut.change(command: true, other: false))
+        check(Shortcut.keys(character:"x", code: 7, modifiers: 0) == "⌘X")
+        check(Shortcut.keys(character:"", code: 123, modifiers: 15) == "⌃⌥⇧←")
+        check(Shortcut.keys(character:"", code: 122, modifiers: 8) == "F1")
+        check(Shortcut.keys(character:"", code: nil, modifiers: 0) == nil)
+        check(Shortcut.keys(character:"", code: 36, modifiers: 2) == "⌥⌘↩")
+        check(Shortcut.keys(character:" ", code: nil, modifiers: 1) == kitText("⇧⌘Space","⇧⌘空格"))
+        check(KitLanguage.usesChinese("system",preferred:["zh-Hans-CN"]))
+        check(!KitLanguage.usesChinese("system",preferred:["en-CA","zh"]))
+        check(!KitLanguage.usesChinese("system",preferred:["fr"]))
+        check(KitLanguage.usesChinese("zh",preferred:["en"]))
+        check(!KitLanguage.usesChinese("en",preferred:["zh"]))
+        for n in [1,2,3,5] {
+            var hold=CleaningClock(now:0,duration:60,holdSeconds:n)
+            hold.flags(code:55,hasCommand:true,deviceFlags:8,now:0)
+            hold.flags(code:58,hasCommand:true,deviceFlags:8|32,now:0)
+            check(hold.progress(10)==0)
+            hold.flags(code:54,hasCommand:true,deviceFlags:24,now:10)
+            check(!hold.expired(10+Double(n)-0.01))
+            hold.flags(code:54,hasCommand:true,deviceFlags:8,now:10+Double(n)-0.01)
+            check(hold.progress(17)==0)
+            hold.flags(code:54,hasCommand:true,deviceFlags:24,now:18)
+            check(hold.expired(18+Double(n)))
+        }
+        check((0..<3).map { ExitHold.fill($0,0.5) } == [1,0.5,0])
+        print("\(tests) checks passed")
+    }
+}

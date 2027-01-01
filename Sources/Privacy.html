@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>KeyKit 隐私政策</title>
+<style>
+:root{color-scheme:light dark;--ink:#1c322a;--bg:#f4f7f4;--muted:#436456}
+@media(prefers-color-scheme:dark){:root{--ink:#e2eee6;--bg:#111c18;--muted:#a8cfb9}}
+body{font:16px/1.8 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--bg);max-width:42rem;margin:6vh auto;padding:0 6vw 5rem}
+h1{line-height:1.2;font-size:2rem;letter-spacing:-.04em}header{padding-bottom:1rem;border-bottom:1px solid #829b8d55}
+h2{margin-top:1.5em;font-size:1.1rem}p{margin:.45em 0}small,strong{color:var(--muted)}
+a{color:inherit;text-underline-offset:4px}</style>
+<header><strong>KeyKit &nbsp; / &nbsp; macOS</strong><h1>隐私政策</h1><small>适用于 KeyKit 1.0 · 更新于 2026 年 12 月 24 日</small></header>
+<p>KeyKit 在 Mac 上本地运行，无需账户。我们不收集、上传、出售或共享你的个人数据。应用没有广告、跟踪、使用统计或第三方分析服务。</p>
+<h2>输入和菜单</h2>
+<p>开启清洁模式后，KeyKit 临时拦截系统允许拦截的键盘、指针与触控事件，并识别左右 Command 键以便解锁。启用快捷键速览时，应用监听按键和点击事件来判断何时显示或关闭浮层。长按 Command 时，应用通过辅助功能读取前台应用的菜单项目及其快捷键。</p>
+<p>KeyKit 不记录输入的文字，不把按键、菜单内容或触控轨迹写入文件。屏幕检测只显示本地测试画面，轨迹仅在当前测试中保留，退出即清除。</p>
+<h2>授权与窗口位置</h2>
+<p>全局输入拦截和快捷键速览需要相应的系统权限。窗口清洁和屏幕检测无需辅助功能权限。授权助手在引导期间通过系统窗口信息定位系统设置窗口，不录屏，不读取密码。系统身份验证由 macOS 处理。</p>
+<p>在「系统设置 → 隐私与安全性」的辅助功能或 System &amp; App Protection Override 列表中关闭 KeyKit，即可撤销权限。你也可以随时在菜单栏关闭快捷键速览或退出应用。</p>
+<h2>偏好设置与删除</h2>
+<p>语言、菜单栏图标、自动解锁时长、快捷键开关及长按时间只保存在这台 Mac 的应用偏好设置中，直至更改或清除。若要移除这些设置，请退出应用，在终端运行 <code>defaults delete app.leon.keykit</code>。我们没有服务器端的用户记录需要删除。</p>
+<h2>联系与支持</h2>
+<p>如有隐私问题，请通过<a href="https://ziliangxia.com/">开发者个人网站</a>留言，注明 KeyKit。请勿附上密码、验证码或私密内容。</p>
+<p>本地政策页不发起网络请求。访问公开网站时，浏览器会向服务器发送 IP 地址和请求信息。主动留言时，你提交的内容按该网站的隐私政策处理。</p></html>
